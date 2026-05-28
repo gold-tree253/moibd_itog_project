@@ -1,0 +1,68 @@
+﻿<Window x:Class="WpfApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp"
+        mc:Ignorable="d"
+        FontSize="15"
+        Title="Тексты" Height="450" Width="800">
+    <Grid>
+        <TabControl>
+            <TabItem Header="Определение языка">
+                <StackPanel>
+                    <TextBlock TextAlignment="Center">Текст:</TextBlock>
+                    <TextBox x:Name="inputText" Width="400px"></TextBox>
+                    <Button Width="120px" x:Name="btnLookupLang" Click="btnLookupLang_Click">Посмотреть</Button>
+                    <TextBlock x:Name="textAnswerLang" Width="200px"
+                               TextAlignment="Center"></TextBlock>
+                </StackPanel>
+            </TabItem>
+            <TabItem Header="Статистика">
+                <StackPanel>
+                    <TextBlock TextAlignment="Center">Язык:</TextBlock>
+                    <TextBox x:Name="inputLanguage" Width="400px"></TextBox>
+                    <Button Width="120px" x:Name="btnLookupStats" Click="btnLookupStats_Click">Посмотреть</Button>
+                    <TextBlock TextAlignment="Center">Статистика:</TextBlock>
+                    <ScrollViewer Margin="10" Height="250px">
+                        <TextBlock x:Name="textStats" TextAlignment="Center"/>
+                    </ScrollViewer>
+                </StackPanel>
+            </TabItem>
+            <TabItem Header="Справка">
+                <StackPanel>
+                    <ScrollViewer Margin="10" Height="250px">
+                        <TextBlock xml:space="preserve">--- Ipynb файл
+Работа с данными текстов, создание текстовой модели, классификатора, 
+векторизатора, парсинг данных с википедии.
+
+--- API(python, flask)
+Содержит 2 эндпоинта:
+- POST /predict
+Определяет язык текста
+body: {
+    "text": текст
+}
+response: {
+    "language": язык
+}
+
+- GET /text    /text?lang=language
+Отправляет статистику текстов. Имеется фильтрация по языку.
+response: {
+    "total_texts": количество текстов,
+    "average_length": средняя длина текста,
+    "language_counts": количество текстов по языкам
+}
+
+
+
+--- WpfApp (wpf, c#):
+Приложение, взаимодействующее с API. Позволяет определить язык текста,
+посмотреть статистическую информацию.</TextBlock>
+                    </ScrollViewer>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
